@@ -238,6 +238,56 @@ body.immersive-game .queue,body.immersive-game .capacity{display:none!important}
 @media(max-width:820px){body.immersive-game .lift{height:calc(100dvh - 100px);min-height:400px}body.immersive-game .doors{inset:12% 13% 0}body.immersive-game .room-detail{inset:12% 13% 0}body.immersive-game .inside-panel{right:2%;top:25%;width:58px;min-width:58px;max-width:58px}body.immersive-game .controls .door-control{min-height:76px;font-size:28px}}
 `;
 document.head.appendChild(immersiveStyle);
+
+/* BUILD 1.6 — hallway visibility, detailed corridor and cabin polish */
+const scenePolish=document.createElement('style');
+scenePolish.textContent=`
+/* Make the corridor and characters render in front of the open door leaves */
+body.immersive-game .room-detail{z-index:3;inset:12% 13% 0;overflow:hidden;opacity:0}
+body.immersive-game .lift.doors-open .room-detail{opacity:1}
+body.immersive-game .people-layer{z-index:6!important;left:13%!important;right:13%!important;top:12%!important;bottom:1%!important;overflow:visible!important;pointer-events:none}
+body.immersive-game .scene-person{z-index:7;width:25%;height:55%;bottom:5%;opacity:1;filter:drop-shadow(0 8px 10px #000e) drop-shadow(0 0 5px #c9d6d633)}
+body.immersive-game .scene-person.monster{width:29%;height:62%;filter:drop-shadow(0 8px 13px #000) drop-shadow(0 0 7px #b84c4c66)}
+body.immersive-game .scene-person.approaching{animation:npc-walk-in 3.2s cubic-bezier(.18,.7,.25,1) forwards}
+body.immersive-game .scene-person.entering{z-index:8;animation:npc-enter-lift 1.25s cubic-bezier(.3,.05,.65,1) forwards}
+body.immersive-game .scene-person .head{background:radial-gradient(circle at 35% 25%,#e0cbb1,#9b8876 65%,#51483f);box-shadow:inset -5px -3px 0 #433a34,0 2px 5px #0008}
+body.immersive-game .scene-person .body{background:linear-gradient(90deg,var(--coat,#26343b),#879096,var(--coat,#26343b));border:1px solid #ffffff22;box-shadow:inset 0 0 12px #0006}
+body.immersive-game .scene-person .legs{background:linear-gradient(90deg,#111820 0 35%,transparent 36% 62%,#111820 63%);filter:drop-shadow(0 2px 2px #000)}
+/* Corridor depth: ceiling lights, wall bays, floor perspective and room doors */
+body.immersive-game .room-detail:before{content:"";position:absolute;inset:0;z-index:0;background:
+linear-gradient(180deg,#e5d9b522 0 2%,transparent 10% 72%,#080d12aa 100%),
+repeating-linear-gradient(90deg,transparent 0 16%,#c4d0d012 16.2% 16.7%,transparent 17% 32%),
+linear-gradient(90deg,#0a1118aa,transparent 18% 82%,#0a1118aa)}
+body.immersive-game .room-detail:after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;z-index:1;background:
+repeating-linear-gradient(90deg,#a7b2b522 0 1px,transparent 1px 17%),
+linear-gradient(180deg,#27343b,#10171d 80%);clip-path:polygon(0 35%,100% 35%,100% 100%,0 100%);box-shadow:0 -12px 25px #0008}
+body.immersive-game .room-sign{z-index:3;top:8%;font-size:9px;letter-spacing:2.4px;padding:7px 13px;border:1px solid #d8c58b55;background:#111820d9;box-shadow:0 4px 15px #0009}
+body.immersive-game .room-prop{z-index:2;bottom:19%;height:38%;width:15%;border:2px solid #84909755;background:linear-gradient(90deg,#0c151c,#667176 48%,#18232a);box-shadow:0 0 18px #0009,inset 0 0 15px #0008}
+body.immersive-game .room-prop.one{left:4%}body.immersive-game .room-prop.two{right:4%;width:12%;height:46%}
+body.immersive-game .hall-door{z-index:2;position:absolute;right:8%;top:20%;width:17%;height:59%;border:3px solid #29343a;background:linear-gradient(90deg,#111a20,#536067 50%,#151e24);box-shadow:inset 0 0 18px #000b,0 0 12px #0009}
+body.immersive-game .hall-door:after{content:"";position:absolute;left:12%;right:12%;top:10%;bottom:10%;border:1px solid #c5d0d022}
+body.immersive-game .hall-shadow{z-index:2;opacity:.4}
+/* Stronger elevator cabin material and practical controls */
+body.immersive-game .back:before{border-width:3px;background:linear-gradient(135deg,#657075,#313c42 45%,#202a31);box-shadow:inset 0 0 55px #000b,0 0 18px #0008}
+body.immersive-game .rail{background:linear-gradient(90deg,#151d22,#aeb7b8 45%,#28343a);box-shadow:0 0 8px #0009}
+body.immersive-game .inside-panel{background:linear-gradient(145deg,#34434a,#111a20 55%,#05090d);border:1px solid #aab5b8;border-radius:10px;padding:9px 6px;box-shadow:0 10px 24px #000d,inset 0 1px 3px #ffffff44}
+body.immersive-game .panel-display{background:radial-gradient(ellipse at 50% 20%,#164b39,#071b17 75%);border:1px solid #477d65;color:#8af0b7;text-shadow:0 0 12px #6bf2ac;box-shadow:inset 0 0 18px #000b,0 0 12px #55d69a22}
+body.immersive-game .panel-label{display:block!important;color:#aab5bb;font-size:8px;letter-spacing:2px;text-align:center;margin-top:8px}
+body.immersive-game .controls{padding:9px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#18232a,#090e13);box-shadow:0 -8px 28px #0008}
+body.immersive-game .controls .door-control{min-height:68px;font-size:23px;letter-spacing:.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 1px #ffffff30,0 5px 12px #0008}
+body.immersive-game .controls .door-control span{display:inline!important;font-size:clamp(10px,2.7vw,14px);letter-spacing:1px}
+body.immersive-game .controls .main-open{background:linear-gradient(145deg,#27745e,#123b32);border:1px solid #75b9a0}
+body.immersive-game .controls .main-close{background:linear-gradient(145deg,#a34d55,#54252d);border:1px solid #d17c82}
+body.immersive-game .controls .door-control:active{transform:translateY(2px);filter:brightness(1.2)}
+@media(max-width:820px){
+ body.immersive-game .scene-person{width:29%;height:53%}
+ body.immersive-game .scene-person.monster{width:34%;height:60%}
+ body.immersive-game .people-layer{left:10%!important;right:10%!important}
+ body.immersive-game .controls .door-control{min-height:68px;font-size:21px}
+}
+`;
+document.head.appendChild(scenePolish);
+
 const immersiveUpdate=update;
 update=function(){immersiveUpdate();const d=$('panelDisplay');if(d)d.textContent=floor===0?'0':String(floor);};
 
