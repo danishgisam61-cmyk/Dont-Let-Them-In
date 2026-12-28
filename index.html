@@ -61,6 +61,36 @@
 .capacity{padding:15px 16px 13px}.capacity b{font-size:12px}.queue{padding:3px 13px 9px;max-height:310px;overflow:auto}.person{padding:9px 11px;margin-bottom:7px;min-height:61px;border-radius:9px}.personinfo b{font-size:12px;letter-spacing:.1px}.personinfo small{font-size:9px;line-height:1.4}.log{max-height:130px;padding:11px 15px 15px;line-height:1.8}.panelright>.panelhead:nth-of-type(2){border-top:1px solid var(--line)}.foot{padding:25px 0 10px}.btn{border-radius:9px}
 @media(max-width:820px){.app{padding:12px 12px 20px}.layout{grid-template-columns:1fr;gap:12px}.hud{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:11px 0}.metric{min-height:59px;padding:9px 11px}.metric b{font-size:18px}.lift{height:clamp(300px,76vw,390px)}.queue{max-height:230px}.inside-panel{right:2%;top:24%;width:14%;min-width:54px}.scene-caption{left:8px;top:8px;font-size:8px}.board-count{right:8px;top:8px;font-size:9px}.panelhead{padding:11px 13px}}
 @media(max-width:390px){.app{padding-left:8px;padding-right:8px}.lift{height:300px}.inside-panel{min-width:48px;width:15%;padding:5px}.panel-display{font-size:11px;padding:5px 1px}.door-control{font-size:10px;padding:7px 1px}.door-control small{font-size:6px}.inspect button{font-size:9px;padding:9px 4px}}
+
+/* BUILD 1.4 — clean controls, larger touch targets and improved corridor lighting */
+.controls{padding:14px 16px 16px;background:linear-gradient(180deg,#141d25,#0c1218);border-top:1px solid #394753}
+.controls .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.controls .door-control{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:14px 12px;border-radius:11px;border:1px solid #62727e;background:linear-gradient(180deg,#344650,#1b2931);color:#f1f5f6;font-size:clamp(14px,2vw,17px);font-weight:900;letter-spacing:.7px;box-shadow:0 5px 0 #0a1116,0 9px 18px #0005}
+.controls .door-control span{font-size:clamp(11px,1.5vw,14px)}
+.controls .door-control.main-open{border-color:#6a9a88;background:linear-gradient(180deg,#285b4c,#17382f);box-shadow:0 5px 0 #0a211b,0 9px 18px #0005}
+.controls .door-control.main-close{border-color:#a45b60;background:linear-gradient(180deg,#78363c,#482127);box-shadow:0 5px 0 #241014,0 9px 18px #0005}
+.controls .door-control:active{transform:translateY(3px);box-shadow:0 2px 0 #080d11,0 4px 9px #0005}
+.inside-panel{right:2%;top:18%;width:78px;min-width:78px;max-width:78px;padding:9px 7px;background:linear-gradient(145deg,#39454b,#11191f);border:1px solid #85949b;border-radius:8px;box-shadow:0 9px 25px #000b,inset 0 1px #ffffff30}
+.panel-display{font-size:17px!important;line-height:1.2;padding:9px 3px!important;text-align:center;color:#9df0c4!important;background:#081710!important;border:1px solid #315b47;border-radius:5px;text-shadow:0 0 9px #74e6a7}
+.panel-label{text-align:center;color:#9baab0;font-size:7px;letter-spacing:1.5px;margin-top:8px}
+.lift{background-color:#111b23}
+.lift .back{filter:brightness(.82) contrast(1.08)}
+.lift .room-detail{filter:brightness(1.15) contrast(1.07)}
+.lift .room-detail:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 54% 34%,#e8d5a82b 0,transparent 24%),linear-gradient(90deg,#070b10a8 0%,transparent 24%,transparent 76%,#070b10a8 100%),linear-gradient(180deg,#080d12a8 0%,transparent 35%,#080d1280 100%);z-index:1}
+.lift .room-sign{z-index:2;position:relative;box-shadow:0 0 18px #d8c08b33,0 4px 14px #000b}
+.lift .room-prop{filter:brightness(1.15);box-shadow:0 0 25px #d8c08b15}
+.lift.doors-open .room-detail:before{background:radial-gradient(ellipse at 53% 38%,#f3dba85c 0,transparent 34%),linear-gradient(90deg,#080c1280,transparent 30%,transparent 70%,#080c1280),linear-gradient(180deg,#090e1450,transparent 48%,#080c1270)}
+.lift.doors-open .light{box-shadow:0 0 15px 5px #f7e8c9dd,0 0 58px 24px #e4d3a477}
+.lift.flicker .room-detail:before{animation:corridor-flicker .35s steps(2,end) 5}
+@keyframes corridor-flicker{0%,100%{opacity:.2}50%{opacity:1}}
+.scene-caption{z-index:6;background:#071018cc;border:1px solid #8d9ba333;border-radius:5px;color:#d8e1e4;letter-spacing:1.1px}
+.board-count{z-index:6;background:#111b23dd;border:1px solid #a18a5a55;border-radius:5px}
+@media(max-width:820px){
+ .controls{padding:12px}.controls .row{gap:9px}.controls .door-control{min-height:68px;padding:12px 5px;gap:6px;flex-direction:column;font-size:20px}.controls .door-control span{font-size:12px;letter-spacing:.5px}
+ .inside-panel{top:19%;right:2%;width:68px;min-width:68px;max-width:68px;padding:7px 5px}.panel-display{font-size:15px!important}
+ .lift{height:clamp(330px,88vw,430px)}
+}
+@media(max-width:390px){.controls .door-control{min-height:65px}.inside-panel{width:60px;min-width:60px;max-width:60px}.panel-display{font-size:14px!important}}
 </style>
 </head>
 <body><div class="app">
@@ -68,7 +98,7 @@
 <section id="menu" class="screen active"><div class="menu"><div class="hero"><div class="eyebrow">BUILDING 09 • NIGHT EMERGENCY</div><h1>DON'T LET<br>THEM IN.</h1><p>Gedung terkunci. Lift adalah satu-satunya jalan menuju lobby. Pintu lift terbuka dan penghuni akan masuk sendiri. Tugasmu hanya satu: kenali bentuk yang tidak wajar dan tutup pintu sebelum monster menerobos.</p><button type="button" class="btn" id="start" onclick="window.startGame()">MULAI TURUN ↓</button><div class="hint">MEREKA MASUK SENDIRI • KAMU TAHAN MONSTER</div></div></div></section>
 <section id="game" class="screen">
 <div class="hud"><div class="metric"><small>Lantai sekarang</small><b id="floor">12</b></div><div class="metric"><small>Penumpang</small><b id="load">0 / 15</b></div><div class="metric"><small>Waktu pintu</small><b id="timer">--</b></div><div class="metric"><small>Ancaman</small><b id="threat">AMAN</b></div></div>
-<div class="layout"><main class="panel"><div class="panelhead">KAMERA LIFT <span id="state">PINTU TERTUTUP</span></div><div class="lift" id="liftScene"><div class="ceiling"></div><div class="light"></div><div class="back"></div><div class="room-detail" id="roomDetail"></div><div class="rail l"></div><div class="rail r"></div><div class="people-layer" id="peopleLayer"></div><div class="riders-layer" id="ridersLayer" aria-label="Penumpang di dalam kabin"></div><div class="scene-caption" id="sceneCaption">LORONG LANTAI 12</div><div class="board-count" id="boardCount">MASUK: 0</div><div class="doors" id="doors"><div class="door left"><div class="doorwindow"></div></div><div class="door right"><div class="doorwindow"></div></div></div><div class="floorline"></div><div class="inside-panel"><div class="panel-display" id="panelDisplay">12F<br><small>STANDBY</small></div><button id="open" class="door-control">◀▶<small>OPEN</small></button><button id="close" class="door-control danger">▶◀<small>CLOSE</small></button></div></div><div class="controls"><div class="row"><span class="inside-hint">KONTROL PINTU • PANEL LIFT DI SAMPING</span></div></div><div class="notice" id="message">Lift berhenti di lantai 12. Tekan BUKA PINTU. Orang akan masuk sendiri; kamu hanya perlu menutup pintu saat ada monster.</div><div class="inspect"><button id="light">◉ SOROT LAMPU</button><button id="scan">⌕ AMATI GERAKAN</button><button id="cctv">▣ CCTV LORONG</button><button id="soundToggle">♫ SUARA: OFF</button></div></main>
+<div class="layout"><main class="panel"><div class="panelhead">KAMERA LIFT <span id="state">PINTU TERTUTUP</span></div><div class="lift" id="liftScene"><div class="ceiling"></div><div class="light"></div><div class="back"></div><div class="room-detail" id="roomDetail"></div><div class="rail l"></div><div class="rail r"></div><div class="people-layer" id="peopleLayer"></div><div class="riders-layer" id="ridersLayer" aria-label="Penumpang di dalam kabin"></div><div class="scene-caption" id="sceneCaption">LORONG LANTAI 12</div><div class="board-count" id="boardCount">MASUK: 0</div><div class="doors" id="doors"><div class="door left"><div class="doorwindow"></div></div><div class="door right"><div class="doorwindow"></div></div></div><div class="floorline"></div><div class="inside-panel"><div class="panel-display" id="panelDisplay">12F<br><small>STANDBY</small></div><div class="panel-label">LIFT 09</div></div></div><div class="controls"><div class="row"><button id="open" class="door-control main-open">◀▶ <span>BUKA PINTU</span></button><button id="close" class="door-control danger main-close">▶◀ <span>TUTUP PINTU</span></button></div></div><div class="notice" id="message">Lift berhenti di lantai 12. Tekan BUKA PINTU. Orang akan masuk sendiri; kamu hanya perlu menutup pintu saat ada monster.</div></main>
 <aside class="panel panelright"><div class="panelhead">ORANG MENUNGGU <span id="floorlabel">FLOOR 12</span></div><div class="capacity"><small>KAPASITAS MAKSIMUM</small><div class="capacitybar"><i id="bar"></i></div><b id="capacitytext">0 dari 15 penumpang</b></div><div class="queue" id="queue"><div class="empty">Pintu lift masih tertutup.</div></div><div class="panelhead">CATATAN PENJAGA <span>LOG</span></div><div class="log" id="log">[00:00] Evakuasi dimulai. Tujuan: lobby.</div></aside></div>
 </section>
 <section id="end" class="screen"><div class="end"><div><div class="eyebrow">EVACUATION REPORT</div><h2 id="endtitle">LOBBY</h2><p id="endtext"></p><button class="btn" id="again">COBA LAGI</button></div></div></section>
@@ -120,7 +150,7 @@ $('message').textContent=stuck?'⚠ LIFT MACET! Kabin berhenti di antara lantai.
 queue=[];renderQueue();update();setTimeout(()=>{if(!game)return;$('liftScene').classList.remove('flicker');if(secretFloor){floor=6;secretFloor=false;log('Lift kembali ke jalur utama. Lantai aneh menghilang dari panel.')}else if(floor===7&&!secretUsed&&Math.random()<.32){floor=13;secretFloor=true;secretUsed=true;log('Panel berkedip: lantai rahasia terdeteksi.')}else{floor--}if(floor<=0){floor=0;update();finish(true,'Kamu berhasil mencapai lobby.');return}setRoom();update();$('message').textContent=floor===13?'Panel menunjukkan angka yang tidak dikenal. Ini bukan lantai di denah gedung.':'Lift berhenti di lantai '+floor+'. Tekan OPEN pada panel lift untuk melihat lorong.'},stuck?3000:850)
 }
 function finish(win,reason){game=false;clearInterval(interval);tone(win?620:85,.55,'sawtooth',.035);show('end');$('endtitle').textContent=win?'LOBBY REACHED':'EVACUATION FAILED';$('endtext').textContent=reason+' Total penumpang selamat: '+load+'. Lantai dilewati: 12. Orang tertinggal: '+missed+'.';}
-$('again').onclick=start;$('open').onclick=openDoor;$('close').onclick=closeDoor;$('mclose').onclick=()=>$('modal').classList.remove('open');$('light').onclick=()=>{if(!doorOpen)return modal('LAMPU SOROT','Buka pintu terlebih dahulu.');let p=queue.find(x=>!x.entered);modal('LAMPU SOROT',p?'Sorot lampu mengenai '+p.name+'. '+p.clue:'Lorong kosong.')};$('cctv').onclick=cctv;$('scan').onclick=()=>{if(!doorOpen)return modal('AMATI GERAKAN','Pintu masih tertutup.');let p=queue.find(x=>!x.entered);modal('HASIL PENGAMATAN',p?'Kamu memperhatikan '+p.name+': '+p.clue:'Tidak ada orang yang tersisa di depan lift.')};
+$('again').onclick=start;$('open').onclick=openDoor;$('close').onclick=closeDoor;$('mclose').onclick=()=>$('modal').classList.remove('open');
 
 /* BUILD 0.8 — individual inspection, NPC reactions and floor ambience */
 const npcProfiles={
@@ -163,33 +193,6 @@ const originalCloseDoor=closeDoor;closeDoor=function(){const wasOpen=doorOpen;or
 const originalStart=start;start=function(){originalStart();renderRiders();};
 $('open').addEventListener('click',()=>{const b=$('open');b.classList.add('changed');setTimeout(()=>b.classList.remove('changed'),220)});
 $('close').addEventListener('click',()=>{const b=$('close');b.classList.add('changed');setTimeout(()=>b.classList.remove('changed'),220)});
-
-/* BUILD 1.3 — interactive floor panel, varied NPCs and emergency incidents */
-const floorPanel=document.createElement('div');
-floorPanel.className='floor-keypad';
-floorPanel.innerHTML='<div class="keypad-title">PANEL LANTAI <span>DESTINATION</span></div><div class="floor-keys">'+Array.from({length:13},(_,i)=>'<button type="button" data-floor="'+(12-i)+'">'+(12-i===0?'L':12-i)+'</button>').join('')+'</div><div class="keypad-status" id="keypadStatus">POSISI AKTIF: 12F</div>';
-$('liftScene').querySelector('.inside-panel').appendChild(floorPanel);
-let selectedFloor=12;
-function updateKeypad(){floorPanel.querySelectorAll('[data-floor]').forEach(b=>{const n=Number(b.dataset.floor);b.classList.toggle('current-floor',n===floor);b.classList.toggle('selected-floor',n===selectedFloor)});$('keypadStatus').textContent='POSISI: '+(floor===0?'LOBBY':floor+'F')+' • TUJUAN: '+(selectedFloor===0?'LOBBY':selectedFloor+'F')}
-floorPanel.addEventListener('click',e=>{const b=e.target.closest('[data-floor]');if(!b||!game)return;const n=Number(b.dataset.floor);if(n>floor){$('message').textContent='Tujuan itu sudah terlewati. Pilih lantai di bawah posisi sekarang.';tone(120,.12,'square',.02);return}selectedFloor=n;updateKeypad();$('message').textContent='Tujuan lift diatur ke '+(n===0?'LOBBY':n+'F')+'. Lift tetap berhenti di setiap lantai untuk pemeriksaan.';tone(520,.08,'sine',.025)});
-const baseStart=start;
-start=function(){selectedFloor=0;baseStart();updateKeypad()};
-const baseUpdate=update;
-update=function(){baseUpdate();if(typeof updateKeypad==='function'&&floorPanel.isConnected)updateKeypad()};
-const baseSetRoom=setRoom;
-setRoom=function(){baseSetRoom();if(floorPanel.isConnected)updateKeypad()};
-const varietyStyle=document.createElement('style');
-varietyStyle.textContent=`
-.floor-keypad{position:absolute;z-index:7;left:2%;top:24%;width:17%;min-width:70px;max-width:100px;padding:6px 5px;border:1px solid #75828b;border-radius:6px;background:linear-gradient(145deg,#303c44,#0a1015);box-shadow:0 6px 18px #000b}
-.keypad-title{font-size:6px;letter-spacing:.8px;color:#c9d3d9;text-align:center;margin-bottom:5px}.keypad-title span{display:block;color:#7f9a9a;margin-top:2px}
-.floor-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.floor-keys button{border:1px solid #40505b;border-radius:3px;background:linear-gradient(#26333b,#111a21);color:#aab7c0;font-size:8px;font-weight:900;min-height:19px;padding:2px}.floor-keys button.current-floor{background:#b28a45;color:#17130c;border-color:#e4bd70;box-shadow:0 0 8px #e4bd7066}.floor-keys button.selected-floor{outline:1px solid #7ed5b0;color:#8ee3bd}.keypad-status{font-size:6px;color:#8ce0bd;text-align:center;line-height:1.4;margin-top:5px}
-.hall-door{position:absolute;right:4%;top:25%;width:19%;height:43%;border:4px solid #171d22;background:linear-gradient(90deg,#20292e,#59636a,#20292e);box-shadow:0 5px 14px #0008;opacity:.55;transition:transform .5s}.hall-open .hall-door{transform:translateX(35%);background:#070b0e}.hall-shadow{position:absolute;left:8%;bottom:14%;width:16%;height:44%;background:#05080b;clip-path:polygon(40% 0,60% 0,72% 18%,100% 100%,0 100%,28% 18%);opacity:0;filter:blur(4px)}.shadow-pass .hall-shadow{opacity:.9;animation:shadow-cross 1.8s ease-in-out}@keyframes shadow-cross{0%{transform:translateX(-30px);opacity:0}35%{opacity:.9}100%{transform:translateX(170px);opacity:0}}
-.scene-person .body{background:linear-gradient(90deg,#172027,var(--coat,#66717a),#202a31)}.person .avatar:after{background:var(--coat,#343c43)}.pose-1 .body{transform:rotate(-4deg);transform-origin:top center}.pose-2 .body{transform:rotate(4deg);transform-origin:top center}.pose-1 .legs{transform:skewX(-7deg)}.pose-2 .legs{transform:skewX(7deg)}
-@media(max-width:820px){.floor-keypad{left:1%;top:26%;min-width:58px;width:16%;padding:4px 3px}.floor-keys{gap:2px}.floor-keys button{font-size:7px;min-height:17px}.keypad-title,.keypad-status{font-size:5px}}
-@media(max-width:390px){.floor-keypad{min-width:48px;width:15%;top:28%;padding:3px 2px}.floor-keys button{min-height:15px;font-size:6px}}
-`;
-document.head.appendChild(varietyStyle);
-updateKeypad();
 
 window.admit=admit;window.startGame=start;update();
 </script></body></html>
