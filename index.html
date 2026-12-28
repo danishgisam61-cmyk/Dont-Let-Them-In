@@ -417,4 +417,66 @@ const immersiveUpdate=update;
 update=function(){immersiveUpdate();const d=$('panelDisplay');if(d)d.textContent=floor===0?'0':String(floor);};
 
 window.admit=admit;window.startGame=start;update();
+
+/* BUILD 1.9 — visible NPC recovery, richer hallway dressing and compact lift UI */
+const npcRenderBase=renderQueue;
+renderQueue=function(){
+  npcRenderBase();
+  if(!doorOpen)return;
+  const sprites=[...$('peopleLayer').querySelectorAll('.scene-person')];
+  sprites.forEach((sprite,i)=>{
+    sprite.style.setProperty('--walk-delay',(i*260)+'ms');
+    sprite.classList.remove('approaching');
+    void sprite.offsetWidth;
+    sprite.classList.add('approaching');
+  });
+};
+const roomBase19=setRoom;
+setRoom=function(){
+  roomBase19();
+  const detail=$('roomDetail');
+  if(!detail)return;
+  const variant=((Math.abs(floor)+Math.floor(floor/2))%3);
+  detail.insertAdjacentHTML('beforeend',
+    '<div class="hall-ceiling-light light-a"></div>'+
+    '<div class="hall-ceiling-light light-b"></div>'+
+    '<div class="hall-wall-panel panel-a"></div>'+
+    '<div class="hall-wall-panel panel-b"></div>'+
+    '<div class="hall-floor-mark mark-'+variant+'"></div>'+
+    '<div class="hall-number">0'+String(Math.max(1,floor)).padStart(2,'0')+'</div>');
+};
+const build19=document.createElement('style');
+build19.textContent=`
+body.immersive-game .room-detail{isolation:isolate;overflow:hidden;background-color:#1b282f}
+body.immersive-game .room-detail:before{z-index:0;background:linear-gradient(180deg,#d9e2dc18 0 2%,transparent 14% 70%,#05090dbb 100%),repeating-linear-gradient(90deg,transparent 0 10%,#b7c5c51a 10.2% 10.5%,transparent 10.8% 22%),linear-gradient(90deg,#070e15bb,transparent 18% 82%,#070e15bb)}
+body.immersive-game .room-detail:after{z-index:1;height:31%;background:repeating-linear-gradient(90deg,#b7c4c526 0 1px,transparent 1px 12%),repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 8px),linear-gradient(180deg,#526168,#202b31 65%,#080e13);clip-path:polygon(0 18%,100% 18%,100% 100%,0 100%)}
+body.immersive-game .hall-ceiling-light{position:absolute;z-index:2;top:5%;width:13%;height:5px;background:#e5ddb9;box-shadow:0 0 8px 3px #f0dfa766,0 0 22px 9px #e4d7a52b}
+body.immersive-game .hall-ceiling-light.light-a{left:12%}body.immersive-game .hall-ceiling-light.light-b{right:12%;opacity:.65}
+body.immersive-game .hall-wall-panel{position:absolute;z-index:2;top:24%;height:31%;width:9%;border:2px solid #66747a;background:linear-gradient(90deg,#111a20,#536168 50%,#172129);box-shadow:3px 4px 0 #080d12,inset 0 0 14px #0009}
+body.immersive-game .hall-wall-panel.panel-a{left:3%}body.immersive-game .hall-wall-panel.panel-b{right:3%;height:25%;top:29%}
+body.immersive-game .hall-floor-mark{position:absolute;z-index:2;left:28%;right:28%;bottom:7%;height:8%;border-top:2px solid #9aa6a733;border-bottom:2px solid #090f15;background:linear-gradient(180deg,#66727844,#111a20)}
+body.immersive-game .hall-floor-mark.mark-1{transform:skewX(-8deg)}body.immersive-game .hall-floor-mark.mark-2{transform:skewX(8deg)}
+body.immersive-game .hall-number{position:absolute;z-index:3;right:7%;top:10%;font-size:8px;letter-spacing:2px;color:#d6d2bd;background:#101820dd;border:1px solid #71808766;padding:4px 6px;box-shadow:2px 2px 0 #080d12}
+body.immersive-game .room-sign{z-index:4;top:8%;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+body.immersive-game .hall-door{z-index:3;right:8%;width:15%;top:23%;height:53%;background:linear-gradient(90deg,#111a20,#66747a 45%,#1a252b);border-width:3px}
+body.immersive-game .people-layer{z-index:7!important;overflow:visible!important;clip-path:inset(0 -8% 0 -8%)}
+body.immersive-game .scene-person{z-index:8;backface-visibility:hidden;transform-origin:50% 100%}
+body.immersive-game .scene-person.approaching .legs{animation:npc-legs-v18 .22s steps(2,end) infinite alternate}
+body.immersive-game .scene-person.approaching .body{animation:npc-body-v18 .42s steps(2,end) infinite alternate}
+body.immersive-game .scene-person .head:before,body.immersive-game .scene-person .head:after{content:"";position:absolute;top:42%;width:3px;height:3px;background:#252421;box-shadow:0 0 2px #111}
+body.immersive-game .scene-person .head:before{left:24%}body.immersive-game .scene-person .head:after{right:24%}
+body.immersive-game .scene-person.monster .head:before,body.immersive-game .scene-person.monster .head:after{width:5px;height:3px;background:#b54d4d;box-shadow:0 0 7px #f44}
+body.immersive-game .scene-person.monster .legs{background:linear-gradient(90deg,#080d12 0 20%,transparent 21% 31%,#080d12 32% 45%,transparent 46% 54%,#080d12 55% 68%,transparent 69% 80%,#080d12 81%);height:38%}
+body.immersive-game .inside-panel{width:52px;min-width:52px;max-width:52px;right:1.8%;top:23%;padding:5px 4px;background:linear-gradient(145deg,#45535a,#10181e 58%,#060a0e);border-color:#87969b}
+body.immersive-game .panel-display{font-size:14px!important;padding:8px 1px!important}
+body.immersive-game .panel-label{font-size:6px;letter-spacing:1.1px}
+body.immersive-game .controls{padding:8px 10px calc(9px + env(safe-area-inset-bottom))}
+body.immersive-game .controls .door-control{min-height:54px!important;border-radius:7px;font-size:18px!important}
+body.immersive-game .controls .door-control span{font-size:9px!important}
+body.immersive-game .scene-caption,body.immersive-game .board-count{top:9px;padding:6px 8px;font-size:8px}
+@media(max-width:820px){body.immersive-game .people-layer{left:5%!important;right:5%!important}body.immersive-game .scene-person{width:24%!important;height:46%!important}body.immersive-game .scene-person.monster{width:28%!important;height:53%!important}body.immersive-game .inside-panel{width:49px;min-width:49px;max-width:49px;right:1.5%}body.immersive-game .controls .door-control{min-height:54px!important;font-size:17px!important}}
+`;
+document.head.appendChild(build19);
+const tag19=document.querySelector('.tag');if(tag19)tag19.textContent='BUILD 1.9';
+
 </script></body></html>
