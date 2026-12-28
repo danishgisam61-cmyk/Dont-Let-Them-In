@@ -176,7 +176,7 @@ let ambienceNodes=[];
 function startAmbience(){if(!soundOn||!audioCtx)return;stopAmbience();const base=audioCtx.createOscillator(),low=audioCtx.createOscillator(),mix=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();base.type='sawtooth';base.frequency.value=54;low.type='sine';low.frequency.value=27;filter.type='lowpass';filter.frequency.value=115;mix.gain.value=.012;base.connect(filter);low.connect(filter);filter.connect(mix);mix.connect(audioCtx.destination);base.start();low.start();ambienceNodes=[base,low,mix,filter]}
 function stopAmbience(){ambienceNodes.forEach(n=>{try{if(n.stop)n.stop()}catch(e){}});ambienceNodes=[]}
 function liftTravelSound(){if(!soundOn)return;tone(125,.45,'triangle',.035);setTimeout(()=>tone(185,.35,'sine',.025),180);setTimeout(()=>tone(420,.22,'sine',.025),650)}
-$('soundToggle').onclick=()=>{soundOn=!soundOn;$('soundToggle').textContent='♫ SUARA: '+(soundOn?'ON':'OFF');if(soundOn){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();startAmbience();tone(520,.12,'sine',.025);$('message').textContent='Audio aktif: dengung lift, motor pintu, dan bunyi lantai.'}else{stopAmbience();$('message').textContent='Audio dimatikan.'}};
+
 $('queue').addEventListener('click',e=>{const card=e.target.closest('[data-person-id]');if(card)inspectNPC(card.dataset.personId)});
 $('queue').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const card=e.target.closest('[data-person-id]');if(card){e.preventDefault();inspectNPC(card.dataset.personId)}}});
 const style=document.createElement('style');
