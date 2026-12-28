@@ -92,8 +92,47 @@
 }
 @media(max-width:390px){.controls .door-control{min-height:65px}.inside-panel{width:60px;min-width:60px;max-width:60px}.panel-display{font-size:14px!important}}
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Don't Let Them In">
+<meta name="description" content="A suspenseful lift survival game. Decide who gets in.">
+<style>
+#bootSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#26343b 0,#101820 42%,#05080c 100%);transition:opacity .55s ease,visibility .55s ease}
+#bootSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.boot-scene{position:absolute;inset:0;display:grid;place-items:center}
+.boot-hall{position:absolute;left:18%;right:18%;top:0;bottom:0;border-left:12px solid #27333a;border-right:12px solid #27333a;background:linear-gradient(90deg,#172129,#435159 50%,#172129);box-shadow:inset 0 0 90px #000b}
+.boot-door{position:absolute;left:50%;top:0;bottom:0;width:34%;transform:translateX(-50%);border-left:5px solid #0b1117;border-right:5px solid #0b1117;background:linear-gradient(90deg,#172129,#677176 48%,#202a31);box-shadow:0 0 45px #000b}
+.boot-light{position:absolute;top:8%;left:42%;width:16%;height:6px;background:#e4d7b0;box-shadow:0 0 20px 8px #d9c99b66}
+.boot-content{position:relative;z-index:2;text-align:center;padding:24px;width:min(90vw,520px);text-shadow:0 3px 18px #000}
+.boot-mark{width:94px;height:94px;margin:0 auto 22px;border:1px solid #9e7770;background:linear-gradient(145deg,#26333b,#090e13);box-shadow:0 0 0 7px #101820aa,0 0 35px #b34e4e44;display:grid;place-items:center}
+.boot-mark svg{width:72px;height:72px}
+.boot-kicker{font-size:9px;letter-spacing:5px;color:#d8b875;font-weight:900}
+.boot-title{font-size:clamp(27px,7vw,48px);line-height:.95;letter-spacing:-1.8px;font-weight:950;margin:12px 0 8px}
+.boot-title span{color:#d85b5b}
+.boot-sub{font-size:9px;letter-spacing:3px;color:#aab5bc}
+.boot-track{height:3px;width:180px;margin:28px auto 10px;background:#26323a;overflow:hidden}
+.boot-track i{display:block;height:100%;width:40%;background:#d75b5b;animation:boot-load 1.25s ease-in-out infinite}
+@keyframes boot-load{from{transform:translateX(-110%)}to{transform:translateX(360%)}}
+.boot-status{font-size:8px;letter-spacing:2px;color:#84919a}
+@media(prefers-reduced-motion:reduce){.boot-track i{animation:none;width:100%}#bootSplash{transition:none}}
+</style>
 </head>
-<body><div class="app">
+<body>
+<div id="bootSplash" aria-label="Loading Don't Let Them In">
+  <div class="boot-scene"><div class="boot-hall"></div><div class="boot-door"></div><div class="boot-light"></div></div>
+  <div class="boot-content">
+    <div class="boot-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Lift icon"><path d="M19 12h62v76H19z" fill="#10171d" stroke="#a9b2b3" stroke-width="3"/><path d="M24 18h25v64H24zM51 18h25v64H51z" fill="#34434b" stroke="#64747b" stroke-width="2"/><path d="M50 18v64" stroke="#0a1015" stroke-width="3"/><path d="M29 28h15M56 28h15" stroke="#d8d0bd" stroke-width="2"/><path d="M42 54l8-12 8 12" fill="none" stroke="#d85b5b" stroke-width="4" stroke-linecap="square"/><circle cx="50" cy="68" r="4" fill="#d85b5b"/></svg></div>
+    <div class="boot-kicker">NIGHT SHIFT // FACILITY 09</div>
+    <div class="boot-title">DON'T LET<br><span>THEM IN.</span></div>
+    <div class="boot-sub">CHECK TWICE. OPEN ONCE.</div>
+    <div class="boot-track"><i></i></div>
+    <div class="boot-status">INITIALIZING LIFT SYSTEM</div>
+  </div>
+</div><div class="app">
 <header class="top"><div><div class="logo">DON'T <span>LET</span> THEM IN</div><div class="sub">ELEVATOR SURVIVAL / NIGHT DESCENT</div></div><div class="tag">PROTOTYPE 0.9</div></header>
 <section id="menu" class="screen active"><div class="menu"><div class="hero"><div class="eyebrow">BUILDING 09 • NIGHT EMERGENCY</div><h1>DON'T LET<br>THEM IN.</h1><p>Gedung terkunci. Lift adalah satu-satunya jalan menuju lobby. Pintu lift terbuka dan penghuni akan masuk sendiri. Tugasmu hanya satu: kenali bentuk yang tidak wajar dan tutup pintu sebelum monster menerobos.</p><button type="button" class="btn" id="start" onclick="window.startGame()">MULAI TURUN ↓</button><div class="hint">MEREKA MASUK SENDIRI • KAMU TAHAN MONSTER</div></div></div></section>
 <section id="game" class="screen">
@@ -479,4 +518,7 @@ body.immersive-game .scene-caption,body.immersive-game .board-count{top:9px;padd
 document.head.appendChild(build19);
 const tag19=document.querySelector('.tag');if(tag19)tag19.textContent='BUILD 1.9';
 
-</script></body></html>
+</script><script>
+(()=>{const splash=document.getElementById('bootSplash');const hide=()=>splash&&splash.classList.add('hide');window.addEventListener('load',()=>setTimeout(hide,1150),{once:true});setTimeout(hide,3500);if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}),{once:true});}})();
+</script>
+</body></html>
