@@ -1,0 +1,10 @@
+{
+  "appId": "com.blocklift.dontletthemin",
+  "appName": "Don't Let Them In",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#090d12",
+    "allowMixedContent": false
+  }
+}
