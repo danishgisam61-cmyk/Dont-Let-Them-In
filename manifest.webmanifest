@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "DON'T LET THEM IN",
+  "short_name": "DON'T LET THEM IN",
+  "description": "A suspenseful lift survival game. Decide who gets in.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d12",
+  "theme_color": "#090d12",
+  "icons": [
+    {"src":"./assets/app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
