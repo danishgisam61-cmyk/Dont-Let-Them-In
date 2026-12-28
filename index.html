@@ -51,7 +51,7 @@
 @media(max-width:760px){.inside-panel{right:2%;width:16%;min-width:50px;top:25%}}
 .panelright{padding-bottom:12px}.capacity{padding:13px}.capacitybar{height:8px;background:#303a44;border-radius:9px;overflow:hidden;margin:8px 0}.capacitybar i{display:block;height:100%;background:var(--green);width:0;transition:.25s}.capacity small{color:var(--muted);font-size:10px}.queue{padding:0 13px}.person{display:flex;align-items:center;gap:10px;background:#10171e;border:1px solid #303b46;border-radius:9px;padding:10px;margin-bottom:8px}.avatar{width:38px;height:42px;border-radius:5px;background:linear-gradient(#77818a,#29333d);position:relative;flex:none;overflow:hidden}.avatar:before{content:"";position:absolute;top:6px;left:12px;width:14px;height:14px;border-radius:50%;background:#c1ad96}.avatar:after{content:"";position:absolute;top:20px;left:5px;width:28px;height:30px;background:#343c43;border-radius:10px 10px 0 0}.person.monster .avatar:before{border-radius:40% 40% 10% 10%;background:#ded5c5}.person.monster .avatar:after{background:#11171b}.personinfo{min-width:0;flex:1}.personinfo b{font-size:12px;display:block}.personinfo small{font-size:9px;color:var(--muted);display:block;margin-top:4px}.person button{display:none}.person{min-height:64px}.person .avatar{width:48px;height:54px}.person.monster{border-color:#8d4248;background:#24171b}.person.monster .personinfo small{color:#e18b8b}.avatar.monster:before{width:15px;height:16px;left:16px;top:5px;background:#d8d0c2;border-radius:45% 45% 15% 15%}.avatar.monster:after{left:11px;top:20px;width:27px;height:34px;background:linear-gradient(90deg,#101417,#59605d,#101417);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}.avatar.monster{overflow:visible}.avatar.monster i{position:absolute;z-index:2;top:31px;width:4px;height:25px;background:#111;transform-origin:top}.avatar.monster i:nth-child(1){left:9px;transform:rotate(35deg)}.avatar.monster i:nth-child(2){left:35px;transform:rotate(-35deg)}.avatar.monster i:nth-child(3){left:17px;transform:rotate(12deg)}.avatar.monster i:nth-child(4){left:29px;transform:rotate(-12deg)}.empty{color:#7f8b98;font-size:12px;padding:18px;text-align:center;border:1px dashed #35404b;border-radius:8px}.controls{padding:12px 13px;border-top:1px solid var(--line);margin-top:7px}.controls .row{display:flex;gap:8px}.controls .btn{flex:1;font-size:11px;padding:13px 8px}.inspect{display:flex;gap:8px;padding:0 13px 12px}.inspect button{flex:1;background:#202b36;border:1px solid #3b4856;border-radius:7px;padding:10px 6px;font-size:10px}.notice{margin:0 13px 12px;padding:10px;border-radius:8px;background:#202a34;color:#c3ccd5;font-size:11px;line-height:1.5;min-height:44px}.log{font-size:10px;color:#8f9ba8;padding:0 14px;line-height:1.7;max-height:90px;overflow:auto}.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;place-items:center;padding:18px}.modal.open{display:grid}.modalbox{max-width:440px;width:100%;background:#18212b;border:1px solid #4a5866;border-radius:12px;padding:18px}.modalbox h3{margin:0 0 10px;color:var(--amber);font-size:13px}.modalbox p{font-size:13px;color:#c1cbd4;line-height:1.6}.modalbox button{margin-top:8px}.end{min-height:70vh;display:grid;place-items:center;text-align:center}.end h2{font-size:34px}.end p{color:#aeb8c3;line-height:1.7}.foot{text-align:center;color:#596674;font-size:9px;padding:22px 0;letter-spacing:1px}
 @media(max-width:760px){.app{padding:11px}.layout{grid-template-columns:1fr}.lift{height:330px}.hud{grid-template-columns:repeat(4,1fr);gap:5px}.metric{padding:8px}.metric b{font-size:16px}.metric small{font-size:8px}.person{gap:7px}.person button{padding:8px 7px}.hero h1{letter-spacing:-2px}}
-/* PROTOTYPE 0.7 — CCTV, secret floor and random events */
+/* PROTOTYPE 0.8 — CCTV, secret floor and random events */
 .app{max-width:1180px;padding:18px 22px 26px}.top{padding:10px 2px 17px}.logo{font-size:14px;letter-spacing:2.4px}.tag{background:#171d23;font-weight:800}
 .hud{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 12px}.metric{min-height:68px;padding:12px 15px;background:linear-gradient(145deg,#1b2631,#111820);border-radius:10px}.metric small{font-size:9px;letter-spacing:1.2px}.metric b{font-size:21px}
 .layout{grid-template-columns:minmax(0,1.65fr) minmax(290px,.8fr);gap:14px;align-items:start}.panel{border-radius:13px;box-shadow:0 12px 35px #0003}.panelhead{min-height:43px;padding:12px 16px;background:#1a2530}
@@ -89,7 +89,7 @@ function setRoom(){const r=floor===13?['secret','LANTAI YANG TIDAK ADA']:rooms[(
 function update(){ $('floor').textContent=floor===0?'LOBBY':floor;$('floorlabel').textContent='FLOOR '+floor;$('load').textContent=load+' / 15';$('capacitytext').textContent=load+' dari 15 penumpang';$('bar').style.width=(load/15*100)+'%';$('timer').textContent=doorOpen?seconds+'s':'--';$('threat').textContent=threat?'TERDETEKSI':'AMAN';$('threat').style.color=threat?'#e46a6a':'#74bd91';$('state').textContent=doorOpen?'PINTU TERBUKA':'PINTU TERTUTUP';if($('boardCount'))$('boardCount').textContent='MASUK: '+load;if($('panelDisplay'))$('panelDisplay').innerHTML=(floor===0?'LOBBY':floor+'F')+'<br><small>'+(doorOpen?'DOOR OPEN':'STANDBY')+'</small>';}
 function renderQueue(){
 if(!queue.length){$('queue').innerHTML='<div class="empty">Lorong kosong.</div>';$('peopleLayer').innerHTML='';return}
-$('queue').innerHTML=queue.map(p=>'<div class="person '+(p.monster?'monster':'')+'"><div class="avatar '+(p.monster?'monster':'')+'"></div><div class="personinfo"><b>'+p.name+'</b><small>'+(p.entered?'SUDAH MASUK':p.monster?'BENTUK TIDAK WAJAR':'MENDEKAT KE LIFT')+'</small></div></div>').join('');
+$('queue').innerHTML=queue.map(p=>'<div class="person '+(p.monster?'monster':'')+'" data-person-id="'+p.id+'" role="button" tabindex="0" title="Klik untuk memeriksa"><div class="avatar '+(p.monster?'monster':'')+'"></div><div class="personinfo"><b>'+p.name+'</b><small>'+(p.entered?'SUDAH MASUK':p.monster?'BENTUK TIDAK WAJAR':'MENDEKAT KE LIFT')+'</small><small class="tap-hint">KETUK UNTUK PERIKSA</small></div><span class="inspect-mark">⌕</span></div>').join('');
 $('peopleLayer').innerHTML=queue.filter(p=>!p.entered).map((p,i)=>'<div class="scene-person '+(p.monster?'monster':'')+'" id="sprite-'+p.id+'" style="left:'+([25,50,75][i%3])+'%"><div class="head"></div><div class="body"></div><div class="legs"></div></div>').join('');
 }
 function openDoor(){
@@ -118,5 +118,32 @@ queue=[];renderQueue();update();setTimeout(()=>{if(!game)return;if(secretFloor){
 }
 function finish(win,reason){game=false;clearInterval(interval);show('end');$('endtitle').textContent=win?'LOBBY REACHED':'EVACUATION FAILED';$('endtext').textContent=reason+' Total penumpang selamat: '+load+'.';}
 $('start').onclick=start;$('again').onclick=start;$('open').onclick=openDoor;$('close').onclick=closeDoor;$('mclose').onclick=()=>$('modal').classList.remove('open');$('light').onclick=()=>{if(!doorOpen)return modal('LAMPU SOROT','Buka pintu terlebih dahulu.');let p=queue.find(x=>!x.entered);modal('LAMPU SOROT',p?'Sorot lampu mengenai '+p.name+'. '+p.clue:'Lorong kosong.')};$('cctv').onclick=cctv;$('scan').onclick=()=>{if(!doorOpen)return modal('AMATI GERAKAN','Pintu masih tertutup.');let p=queue.find(x=>!x.entered);modal('HASIL PENGAMATAN',p?'Kamu memperhatikan '+p.name+': '+p.clue:'Tidak ada orang yang tersisa di depan lift.')};
+
+/* BUILD 0.8 — individual inspection, NPC reactions and floor ambience */
+const npcProfiles={
+ Raka:{job:'Teknisi gedung',line:'Saya cuma mau turun ke lobby. Lift lain mati.',tell:'Ia menyebut panel listrik tanpa ditanya.'},
+ Maya:{job:'Perawat malam',line:'Tolong cepat. Ada pasien yang tertinggal.',tell:'Tangannya gemetar, tetapi jawabannya konsisten.'},
+ 'Pak Bima':{job:'Petugas keamanan',line:'Saya berjaga di lantai bawah tadi.',tell:'Kartu identitasnya terlihat lama.'},
+ Sinta:{job:'Penghuni',line:'Saya dengar suara dari tangga darurat.',tell:'Ia terus melirik ke arah lorong.'},
+ Dewi:{job:'Staf administrasi',line:'Saya tidak tahu kenapa lampunya mati.',tell:'Ia menjawab dengan tenang.'},
+ Arman:{job:'Kurir',line:'Saya hanya mengantar paket.',tell:'Ia tidak membawa paket apa pun.'},
+ Niko:{job:'Pengunjung',line:'Teman saya tadi masuk lift ini.',tell:'Ia tampak bingung melihat panel.'},
+ 'Bu Ratna':{job:'Penghuni',line:'Saya tinggal di lantai bawah.',tell:'Ia mengenali nomor lantai dengan benar.'}
+};
+const defaultProfile={job:'Orang tak dikenal',line:'Bisa kita turun sekarang?',tell:'Tidak ada hal khusus yang terlihat.'};
+function inspectNPC(id){
+ const p=queue.find(x=>x.id===id);if(!p||p.entered)return;
+ const profile=npcProfiles[p.name]||defaultProfile;
+ const reaction=p.monster?'Ia menatapmu tanpa berkedip. Suaranya terdengar seperti dua orang berbicara bersamaan.':profile.line;
+ const clue=p.clue;
+ modal('PEMERIKSAAN • '+p.name,
+ 'IDENTITAS: '+profile.job+'\n\nDIALOG: “'+reaction+'”\n\nPENGAMATAN: '+clue+'\n\nCATATAN: '+(p.monster?'Ada detail yang tidak cocok. Jangan biarkan masuk.':profile.tell)+'\n\nKetuk CCTV atau Sorot Lampu untuk mencari petunjuk tambahan.');
+}
+$('queue').addEventListener('click',e=>{const card=e.target.closest('[data-person-id]');if(card)inspectNPC(card.dataset.personId)});
+$('queue').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const card=e.target.closest('[data-person-id]');if(card){e.preventDefault();inspectNPC(card.dataset.personId)}}});
+const style=document.createElement('style');
+style.textContent='.person[role=button]{cursor:pointer;transition:border-color .2s,background .2s}.person[role=button]:hover,.person[role=button]:focus{outline:none;border-color:#d5ad65;background:#202a33}.tap-hint{display:block;color:#d7b56f!important;font-size:8px!important;letter-spacing:.7px;margin-top:5px}.inspect-mark{font-size:20px;color:#d7b56f;padding:0 4px;align-self:center}.room-sign{box-shadow:0 3px 12px #0008}.scene-person{will-change:transform,opacity}';
+document.head.appendChild(style);
+
 window.admit=admit;update();
 </script></body></html>
