@@ -116,7 +116,7 @@ const cues=['Sepatunya basah, meninggalkan jejak air.','Bayangannya tampak sedik
 function log(s){let el=$('log');el.innerHTML='['+String(12-floor).padStart(2,'0')+':'+String(Math.floor(Math.random()*50)+10).padStart(2,'0')+'] '+s+'<br>'+el.innerHTML}
 function modal(title,body){$('mtitle').textContent=title;$('mbody').textContent=body;$('modal').classList.add('open')}
 function start(){floor=12;load=0;escaped=0;missed=0;secretFloor=false;secretUsed=false;game=true;doorOpen=false;threat=false;clearInterval(interval);$('log').innerHTML='[00:00] Evakuasi dimulai. Tujuan: lobby.';show('game');setRoom();update();$('message').textContent='Kamu berada di dalam lift. Gunakan tombol OPEN dan CLOSE pada panel di samping pintu.';$('queue').innerHTML='<div class="empty">Belum ada yang terlihat di lorong.</div>'}
-function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.body.classList.toggle('immersive-game',id==='game')}
 function makeQueue(){let count=floor===13?2+Math.floor(Math.random()*2):1+Math.floor(Math.random()*3);queue=[];let monsterIndex=Math.random()<.68?Math.floor(Math.random()*count):-1;const coats=['#53636a','#65564d','#3e5960','#6a674e','#554f68','#77716a','#394b58'];for(let i=0;i<count;i++){let monster=i===monsterIndex;queue.push({id:Math.random().toString(36).slice(2),name:names[Math.floor(Math.random()*names.length)],monster,clue:monster?cues[[1,3,5,6,8,10][Math.floor(Math.random()*6)]]:cues[[0,2,7,9,11][Math.floor(Math.random()*5)]],coat:coats[Math.floor(Math.random()*coats.length)],pose:Math.floor(Math.random()*3),entered:false})}}
 function setRoom(){const r=floor===13?['secret','LANTAI YANG TIDAK ADA']:rooms[((12-floor)%rooms.length+rooms.length)%rooms.length];$('liftScene').className='lift room-'+r[0]+(doorOpen?' doors-open':'');$('roomDetail').innerHTML='<div class="room-sign">'+r[1]+'</div><div class="room-prop one"></div><div class="room-prop two"></div><div class="hall-door"></div><div class="hall-shadow"></div>';$('sceneCaption').textContent=floor===13?'LANTAI ???':'LORONG LANTAI '+floor;}
 function update(){ $('floor').textContent=floor===0?'LOBBY':floor;$('floorlabel').textContent='FLOOR '+floor;$('load').textContent=load+' / 15';$('capacitytext').textContent=load+' dari 15 penumpang';$('bar').style.width=(load/15*100)+'%';$('timer').textContent=doorOpen?seconds+'s':'--';$('threat').textContent=threat?'TERDETEKSI':'AMAN';$('threat').style.color=threat?'#e46a6a':'#74bd91';$('state').textContent=doorOpen?'PINTU TERBUKA':'PINTU TERTUTUP';if($('boardCount'))$('boardCount').textContent='MASUK: '+load;if($('panelDisplay'))$('panelDisplay').innerHTML=(floor===0?'LOBBY':floor+'F')+'<br><small>'+(doorOpen?'DOOR OPEN':'STANDBY')+'</small>';}
@@ -196,6 +196,50 @@ const originalCloseDoor=closeDoor;closeDoor=function(){const wasOpen=doorOpen;or
 const originalStart=start;start=function(){originalStart();renderRiders();};
 $('open').addEventListener('click',()=>{const b=$('open');b.classList.add('changed');setTimeout(()=>b.classList.remove('changed'),220)});
 $('close').addEventListener('click',()=>{const b=$('close');b.classList.add('changed');setTimeout(()=>b.classList.remove('changed'),220)});
+
+
+/* BUILD 1.5 — first-person elevator cabin immersion */
+const immersiveStyle=document.createElement('style');
+immersiveStyle.textContent=`
+body.immersive-game{background:#05080c;overflow-x:hidden}
+body.immersive-game .app{max-width:none;width:100%;padding:0;min-height:100vh}
+body.immersive-game .top,body.immersive-game .hud,body.immersive-game .panelhead,
+body.immersive-game .panelright,body.immersive-game .notice,body.immersive-game .foot,
+body.immersive-game .scene-caption,body.immersive-game .board-count,
+body.immersive-game .panel-label,body.immersive-game .room-sign{display:none!important}
+body.immersive-game .layout{display:block;margin:0}
+body.immersive-game .layout>main.panel{border:0;border-radius:0;box-shadow:none;background:#080d12;overflow:hidden}
+body.immersive-game .lift{height:calc(100dvh - 108px);min-height:440px;max-height:none;border:0;overflow:hidden;
+ background:linear-gradient(90deg,#070b10 0%,#1a242b 7%,#303a40 14%,#151e25 21%,#10171d 50%,#151e25 79%,#303a40 86%,#1a242b 93%,#070b10 100%);
+ box-shadow:inset 0 0 100px #000d}
+body.immersive-game .lift:before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:14%;background:linear-gradient(180deg,#070b10,#26323a 65%,#111820);clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);box-shadow:0 12px 28px #0009}
+body.immersive-game .lift:after{z-index:7;opacity:.45}
+body.immersive-game .ceiling{z-index:2;left:10%;right:10%;height:13%;background:linear-gradient(180deg,#202a31,#899097 45%,#303a40);border-bottom:2px solid #aab1b044}
+body.immersive-game .light{z-index:3;top:5%;left:38%;width:24%;height:12px;border-radius:50%;background:#f1e6c8;box-shadow:0 0 12px 5px #fff1c9aa,0 0 65px 25px #e5d5a755}
+body.immersive-game .back{z-index:2;left:8%;right:8%;top:12%;bottom:0;background:linear-gradient(90deg,#202a31,#7a8589 8%,#313c43 16%,#172129 50%,#313c43 84%,#7a8589 92%,#202a31);border-left:0;border-right:0;box-shadow:inset 0 0 75px #000b}
+body.immersive-game .back:before{inset:4% 5% 8%;border:2px solid #a6afb344;background:linear-gradient(90deg,#29343a,#4b5558 50%,#29343a);box-shadow:inset 0 0 55px #0009}
+body.immersive-game .rail{z-index:3;top:18%;bottom:12%;width:5px;opacity:.8}
+body.immersive-game .doors{z-index:5;inset:12% 16% 0;box-shadow:0 0 0 7px #111820,0 0 35px #000b}
+body.immersive-game .door{background:linear-gradient(90deg,#20292f,#9aa0a0 22%,#687174 48%,#303b41);border:3px solid #111820;box-shadow:inset 0 0 35px #0007}
+body.immersive-game .door:after{inset:7% 8%;border:2px solid #dce0d522;box-shadow:inset 0 0 25px #0004}
+body.immersive-game .doorwindow{display:none}
+body.immersive-game .floorline{z-index:4;height:12%;background:linear-gradient(180deg,#222c32,#0a1015);border-top:2px solid #65707855}
+body.immersive-game .room-detail{z-index:4;inset:12% 16% 0}
+body.immersive-game .inside-panel{z-index:6;right:2.5%;top:27%;width:68px;min-width:68px;max-width:68px;padding:8px 6px;border-radius:8px;box-shadow:0 8px 24px #000d,inset 0 1px #ffffff33}
+body.immersive-game .panel-display{font-size:18px!important;padding:12px 2px!important}
+body.immersive-game .riders-layer{z-index:4;left:24%;right:24%;bottom:10%;height:34%;opacity:.8}
+body.immersive-game .controls{position:relative;z-index:9;margin:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#111a21,#070b10);border-top:1px solid #59656b}
+body.immersive-game .controls .row{gap:10px}
+body.immersive-game .controls .door-control{min-height:76px;font-size:26px;gap:0;padding:10px;border-radius:9px}
+body.immersive-game .controls .door-control span{display:none}
+body.immersive-game .controls .door-control:after{content:"";position:absolute;inset:5px;border:1px solid #ffffff16;border-radius:6px;pointer-events:none}
+body.immersive-game .controls .door-control{position:relative}
+body.immersive-game .queue,body.immersive-game .capacity{display:none!important}
+@media(max-width:820px){body.immersive-game .lift{height:calc(100dvh - 100px);min-height:400px}body.immersive-game .doors{inset:12% 13% 0}body.immersive-game .room-detail{inset:12% 13% 0}body.immersive-game .inside-panel{right:2%;top:25%;width:58px;min-width:58px;max-width:58px}body.immersive-game .controls .door-control{min-height:76px;font-size:28px}}
+`;
+document.head.appendChild(immersiveStyle);
+const immersiveUpdate=update;
+update=function(){immersiveUpdate();const d=$('panelDisplay');if(d)d.textContent=floor===0?'0':String(floor);};
 
 window.admit=admit;window.startGame=start;update();
 </script></body></html>
